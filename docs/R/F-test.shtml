@@ -13,7 +13,7 @@
 
 <title>Rによる等分散性の検定と分散分析（ANOVA）</title>
 
-<script src="common_files/header-attrs-2.29/header-attrs.js"></script>
+<script src="common_files/header-attrs-2.31/header-attrs.js"></script>
 <script src="common_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="common_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
@@ -337,8 +337,15 @@ src="https://pagead2.googlesyndication.com/pagead/show_ads.js">
 <script type="text/javascript" src="https://static.evernote.com/noteit.js"></script>
 <a href="#" onclick="Evernote.doClip({contentId:'article'}); return false;"><img src="https://static.evernote.com/article-clipper.png" alt="Clip to Evernote" style="border:none;" border="0"/></a>
 <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-show-count="false">Tweet</a><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-<div class="line-it-button" data-lang="ja" data-type="share-c" data-env="REAL" data-url="https://wh.anlyznews.com/" data-color="default" data-size="small" data-count="false" data-ver="3" style="display: none;"></div>
-<script src="https://www.line-website.com/social-plugins/js/thirdparty/loader.min.js" async="async" defer="defer"></script>
+<div class="line-it-button" data-lang="ja" data-type="share-a" data-env="PROD" data-url="" data-color="default" data-size="small" data-count="false" data-ver="3" style="display: none;"></div>
+<a id="bsky-share-button"><img alt='' border='0' data-original-height='32' data-original-width='102' height='17' src='/img/bluesky.png' width='54'/></a>
+<script>
+var div = document.getElementsByClassName('line-it-button')[0];
+if(div) div.setAttribute('data-url', window.location.href);
+var bsky_linkElm = document.getElementById('bsky-share-button');
+if(bsky_linkElm) bsky_linkElm.href = "https://bsky.app/intent/compose?text=" + document.title + "%0D%0A" + window.location.href;
+</script>
+<script async='async' defer='defer' src='https://www.line-website.com/social-plugins/js/thirdparty/loader.min.js'></script>
 <div style="text-align:center;"><script type="text/javascript"><!--
 google_ad_client = "ca-pub-1521343453876863";
 /* H2下側 */
@@ -570,7 +577,9 @@ ratio of variances
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">rgamma</span>(n, <span class="at">shape =</span> <span class="dv">2</span>, <span class="at">scale =</span> <span class="dv">3</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">on2014ss2ss</span>(a, b)</span></code></pre></div>
 <pre><code>[1] 0.4629295</code></pre>
-<p>これだと有用性が分からないので、教科書的なF検定、上で紹介したO’Neillの方法、（詳細は省きますが）Levene法の三つをシミュレーションで比較しました。</p>
+<p>これだと有用性が分からないので、教科書的なF検定、上で紹介したO’Neillの方法、Levene法<a
+href="#fn1" class="footnote-ref"
+id="fnref1"><sup>1</sup></a>の三つをシミュレーションで比較しました。</p>
 <p>まず、5%に近ければ近いほどよい偽陽性率です。パラメーターが同じサンプルサイズ70と30の二つの群を、1000回比較しました。</p>
 <table>
 <thead>
@@ -606,7 +615,7 @@ ratio of variances
 </tr>
 </tbody>
 </table>
-<p>F検定は正規分布（norm）以外では偽陽性率がよくないです。O’Neillとleveneは概ね設定した危険率通りの値になっています。</p>
+<p>F検定は正規分布（norm）以外では偽陽性率がよくないです。O’NeillとLeveneは概ね設定した危険率通りの値になっています。</p>
 <p>次に、偽陽性率が一定のとき、高ければ高いほどよい真陽性率です。母分散が異なるサンプルサイズ70と30の二つの群を、1000回比較しました。</p>
 <table>
 <thead>
@@ -642,7 +651,7 @@ ratio of variances
 </tr>
 </tbody>
 </table>
-<p>上で紹介したO’Neillの方法が、levene法と遜色のない結果になっているのが分かります。</p>
+<p>上で紹介したO’Neillの方法が、Levene法と遜色のない結果になっているのが分かります。</p>
 </div>
 </div>
 <div id="分散分析anova" class="section level1" number="3">
@@ -1087,8 +1096,20 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
 </div>
 <div id="高度な手法" class="section level2" number="3.4">
 <h2><span class="header-section-number">3.4</span> 高度な手法</h2>
-<p>ANOVAには、既に紹介したANCOVAの他、クラスカル＝ウォリス一元配置分散分析といったノンパラメトリック手法の代替や、応答変数が複数の多変量分散分析（<abbr title="Multivariate ANalysis OF VAriance">MANOVA</abbr>）、ANCOVAを多変量に拡張した<abbr title="Multivariate ANalysis OF COVAriance">MANCOVA</abbr>といった発展的な手法があります。MANOVA/MANCOVAは社会科学分野では見かけない気がしますが、心理学やその応用のマーケティング分野では一般的なようです。</p>
+<p>ANOVAには、既に紹介したANCOVAの他、応答変数が複数の多変量分散分析（<abbr title="Multivariate ANalysis OF VAriance">MANOVA</abbr>）、ANCOVAを多変量に拡張した<abbr title="Multivariate ANalysis OF COVAriance">MANCOVA</abbr>といった発展的な手法があります。MANOVA/MANCOVAは社会科学分野では見かけない気がしますが、心理学やその応用のマーケティング分野では一般的なようです。</p>
+<p>正規分布を仮定できない場合は、ノンパラメトリック手法のBrunner-Munzel
+ANOVAを用いる事ができます<a href="#fn2" class="footnote-ref"
+id="fnref2"><sup>2</sup></a>。two-wayで因子ごとの効果を確認しなくてよいのであれば、Levene法を用いることもできます。伝統的にはクラスカル=ウォリス検定が用いられて来ましたが、（分散分析ではないので）不均一分散に脆弱なので現在では利用は避けるべきです。</p>
 </div>
+</div>
+<div class="footnotes footnotes-end-of-document">
+<hr />
+<ol>
+<li id="fn1"><p>厳密にはBrown–Forsythe法を用いました。詳細は省きます。<a
+href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>Rでは<code>rankFD::rankFD</code>で実行できます。<a
+href="#fnref2" class="footnote-back">↩︎</a></p></li>
+</ol>
 </div>
 
 </div>
