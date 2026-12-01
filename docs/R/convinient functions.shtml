@@ -13,7 +13,7 @@
 
 <title>知らなくても何とかなるが、知っていると便利なRの関数</title>
 
-<script src="common_files/header-attrs-2.30/header-attrs.js"></script>
+<script src="common_files/header-attrs-2.31/header-attrs.js"></script>
 <script src="common_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="common_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
@@ -372,8 +372,18 @@ class="math inline">\({}_m\!C_n\)</span></a></li>
 id="toc-対話モードで動いているか調べる"><span
 class="toc-section-number">2</span>
 対話モードで動いているか調べる</a></li>
+<li><a href="#ベクトル行列便利関数" id="toc-ベクトル行列便利関数"><span
+class="toc-section-number">3</span> ベクトル行列便利関数</a>
+<ul>
+<li><a href="#ave" id="toc-ave"><span
+class="toc-section-number">3.1</span> ave</a></li>
+<li><a href="#colmeansとrowmeans" id="toc-colmeansとrowmeans"><span
+class="toc-section-number">3.2</span> colMeansとrowMeans</a></li>
 <li><a href="#sweep" id="toc-sweep"><span
-class="toc-section-number">3</span> sweep</a></li>
+class="toc-section-number">3.3</span> sweep</a></li>
+<li><a href="#corssprod" id="toc-corssprod"><span
+class="toc-section-number">3.4</span> corssprod</a></li>
+</ul></li>
 <li><a href="#guiのファイルダイアログを使う"
 id="toc-guiのファイルダイアログを使う"><span
 class="toc-section-number">4</span>
@@ -399,16 +409,75 @@ number="2">
 対話モードで動いているか調べる</h1>
 <p><code>interactive()</code>で<code>TRUE</code>が戻って来た場合は対話モードで動いています。バッチ処理と対話モードで挙動を変えたいときに使えます。</p>
 </div>
-<div id="sweep" class="section level1" number="3">
-<h1><span class="header-section-number">3</span> sweep</h1>
+<div id="ベクトル行列便利関数" class="section level1" number="3">
+<h1><span class="header-section-number">3</span>
+ベクトル行列便利関数</h1>
+<p>パッケージ中のコードでよく見かけます。</p>
+<div id="ave" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> ave</h2>
+<p>因子の種類ごとの集計値を計算し、因子のベクトルの要素ごとに対応する集計値が入ったベクトルをつくります。
+第3引数<code>FUN</code>を省略すると平均値が計算されます。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">ave</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">17</span>, <span class="dv">19</span>, <span class="dv">13</span>), <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;a&quot;</span>, <span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;b&quot;</span>))</span></code></pre></div>
+<pre><code>Warning in split.default(x, g): データの長さが分割変数の倍数ではありません</code></pre>
+<pre><code>Warning in split.default(seq_along(x), f, drop = drop, ...):
+データの長さが分割変数の倍数ではありません</code></pre>
+<pre><code>[1]  4.75  4.75  4.75 18.00 18.00  4.75</code></pre>
+<p>引数に<code>FUN</code>で任意の集計関数を使えます。
+<code>ave</code>を使って因子ごとに数値の正規化をしてみましょう。</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">11</span><span class="sc">:</span><span class="dv">20</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>factr <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>(x <span class="sc">-</span> <span class="fu">ave</span>(x, factr)) <span class="sc">/</span> <span class="fu">ave</span>(x, factr, <span class="at">FUN =</span> sd)</span></code></pre></div>
+<pre><code> [1] -1.4863011 -1.1560120 -0.8257228 -0.4954337 -0.1651446  0.1651446
+ [7]  0.4954337  0.8257228  1.1560120  1.4863011 -1.4863011 -1.1560120
+[13] -0.8257228 -0.4954337 -0.1651446  0.1651446  0.4954337  0.8257228
+[19]  1.1560120  1.4863011</code></pre>
+</div>
+<div id="colmeansとrowmeans" class="section level2" number="3.2">
+<h2><span class="header-section-number">3.2</span>
+colMeansとrowMeans</h2>
+<p>行列やデータフレームの行ごと、列ごとの平均値を計算する関数です。</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>(X <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">12</span>), <span class="dv">4</span>, <span class="dv">3</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">paste</span>(<span class="st">&quot;r&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>), <span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>, <span class="st">&quot;z&quot;</span>))))</span></code></pre></div>
+<pre><code>          x        y        z
+r1 1.000000 1.363636 1.727273
+r2 1.090909 1.454545 1.818182
+r3 1.181818 1.545455 1.909091
+r4 1.272727 1.636364 2.000000</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">colMeans</span>(X)</span></code></pre></div>
+<pre><code>       x        y        z 
+1.136364 1.500000 1.863636 </code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">rowMeans</span>(X)</span></code></pre></div>
+<pre><code>      r1       r2       r3       r4 
+1.363636 1.454545 1.545455 1.636364 </code></pre>
+</div>
+<div id="sweep" class="section level2" number="3.3">
+<h2><span class="header-section-number">3.3</span> sweep</h2>
 <p>行列の要素を行や列ごとに足したり引いたりする関数です。<code>apply</code>で間に合うので使う機会は乏しいのですが、たまに使われているのを見かけます。</p>
+<p><code>apply</code>で列ごとの中央値を求め、列ごとに引いてみましょう。</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">sweep</span>(X, <span class="dv">2</span>, <span class="fu">apply</span>(X, <span class="dv">2</span>, median))</span></code></pre></div>
+<pre><code>             x           y           z
+r1 -0.13636364 -0.13636364 -0.13636364
+r2 -0.04545455 -0.04545455 -0.04545455
+r3  0.04545455  0.04545455  0.04545455
+r4  0.13636364  0.13636364  0.13636364</code></pre>
+<p><code>FUN</code>で除算以外の操作もできます。<code>+</code>を指定すると加算です。行ごとの中央値を引いてみましょう。</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="fu">sweep</span>(X, <span class="dv">1</span>, <span class="fu">apply</span>(X, <span class="dv">1</span>, median), <span class="at">FUN =</span> <span class="st">&#39;-&#39;</span>)</span></code></pre></div>
+<pre><code>            x y         z
+r1 -0.3636364 0 0.3636364
+r2 -0.3636364 0 0.3636364
+r3 -0.3636364 0 0.3636364
+r4 -0.3636364 0 0.3636364</code></pre>
+</div>
+<div id="corssprod" class="section level2" number="3.4">
+<h2><span class="header-section-number">3.4</span> corssprod</h2>
+<p><code>t(X) %*% Y</code>を<code>crossprod(X, Y)</code>と書けます。見通しが悪くなる気もしますが、速度的に有利なようです。</p>
+</div>
 </div>
 <div id="guiのファイルダイアログを使う" class="section level1"
 number="4">
 <h1><span class="header-section-number">4</span>
 GUIのファイル・ダイアログを使う</h1>
 <p>使いどころは乏しい気もしますが、<code>file.choose()</code>でできます。</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">file.edit</span>(<span class="fu">file.choose</span>())</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="fu">file.edit</span>(<span class="fu">file.choose</span>())</span></code></pre></div>
 <p>とすれば、ファイルを指定してエディターで編集できます。</p>
 </div>
 
