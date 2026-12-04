@@ -653,17 +653,79 @@ class="math inline">\(0\)</span>になりモデル定式化が不適切になる
 </div>
 <div id="分散共分散行列" class="section level2" number="1.4">
 <h2><span class="header-section-number">1.4</span> 分散共分散行列</h2>
-<p>統計学的仮説検定や信頼区間の計算に必要な推定されたパラメーターの分散共分散行列は、最小化する目的関数の一階微分がゼロになることと、<span
-class="math inline">\(\sqrt{n} \bar{g} \xrightarrow[d]{} \mathcal{N}(0,
-S)\)</span>になることから求められます。</p>
+<p>統計学的仮説検定や信頼区間の計算に必要な推定されたパラメーターの分散共分散行列を求めます。</p>
+<p>最小化する目的関数は、</p>
 <p><span class="math display">\[
-V_\beta = ({}^t\!G W G)^{-1}({}^t\!G W S^{-1} W G) ({}^t\!G W G)^{-1}
+\operatorname{objf}(b) = \bar{g}(y, X, Z, b) W \bar{g}(y, X, Z, b)
 \]</span></p>
-<p>ここで、</p>
+<p>ですが、<span class="math inline">\(-1/2\)</span>を乗じた</p>
 <p><span class="math display">\[
-G = E\bigg[ \frac{\partial}{\partial \beta} g(y, X, Z, \beta) \bigg]
+Q(b) = - \frac{1}{2} \bar{g}(y, X, Z, b) W \bar{g}(y, X, Z, b)
 \]</span></p>
-<p>です。推定するときは、<span class="math inline">\(S\)</span>は<span
+<p>を最大化することを考えます。</p>
+<p><span
+class="math inline">\(W\)</span>が実対称行列であることに注意すると、<span
+class="math inline">\(Q\)</span>の一階微分は</p>
+<p><span class="math display">\[
+\frac{\partial Q(b)}{\partial b} = - {}^t\!\bigg(
+\frac{\partial}{\partial b} \bar{g}(y, X, Z, b) \bigg) W \bar{g}(y, X,
+Z, b)
+\]</span></p>
+<p>となります。一階微分は最適値<span
+class="math inline">\(\hat{\beta}\)</span>においてだいたい<span
+class="math inline">\(0\)</span>です。厳密には<span
+class="math inline">\(o(n^{-\frac{1}{2}})\)</span>の非負の値になります。</p>
+<p><span class="math display">\[
+\left. \frac{\partial Q(b)}{\partial b} \right|_{b = \hat{\beta}}
+\approx 0
+\]</span></p>
+<p><span class="math inline">\(G\)</span>と<span
+class="math inline">\(G_n\)</span>を定義します。</p>
+<p><span class="math display">\[\begin{align}
+G &amp;= E\bigg[ \left. \frac{\partial}{\partial b} g(y, X, Z, b)
+\right|_{b = \beta} \bigg] \\
+G_n &amp;= \left. \frac{\partial}{\partial b} \bar{g}(y, X, Z, b)
+\right|_{b=\hat{\beta}}
+\end{align}\]</span></p>
+<p><span class="math inline">\(\bar{g}(y, X, Z,
+\hat{\beta})\)</span>を、ヤコビアンの積分平均を使って書き換えると</p>
+<p><span class="math display">\[\begin{align}
+\bar{g}(y, X, Z, \hat{\beta}) &amp;= \bar{g}(\beta) + \big[
+\bar{g}(\hat{\beta}) - \bar{g}(\beta) \big] \\
+&amp;= \bar{g}(\beta) + \bigg[ \frac{\bar{g}(\hat{\beta}) -
+\bar{g}(\beta)}{\hat{\beta} - \beta} \bigg]  (\hat{\beta} - \beta) \\
+&amp;= \bar{g}(\beta) + \bigg[ \frac{\bar{g}(\beta + s(\hat{\beta} -
+\beta))}{\hat{\beta} - \beta} \bigg]_{s=0}^{s=1}  (\hat{\beta} - \beta)
+\\
+&amp;= \bar{g}(\beta) + (\hat{\beta} - \beta) \int_0^1 G_n(\beta +
+s(\hat{\beta} - \beta)) ds \\
+&amp;= \bar{g}(\beta) + \bar{G}_n(\hat{\beta} - \beta)
+\end{align}\]</span></p>
+<p>となります。<span class="math inline">\(\int_0^1 G_n(\beta_0 +
+s(\hat{\beta} - \beta_0)) ds\)</span>を<span
+class="math inline">\(\bar{G}_n\)</span>と置きました。</p>
+<p><span class="math display">\[\begin{align}
+0 &amp;\approx - {}^t\!\bigg( \frac{\partial}{\partial b} \bar{g}(y, X,
+Z, \hat{\beta}) \bigg) W \bar{g}(y, X, Z, \hat{\beta}) \\
+&amp;= - {}^t\! G_n W \big[ \bar{g}(\beta) + \bar{G}_n(\hat{\beta} -
+\beta) \big] \\
+&amp;= - {}^t\! G_n W \big[ \bar{g}(\beta) + \bar{G}_n(\hat{\beta} -
+\beta) \big] \sqrt{n} \\
+{}^t\! G_n W \bar{G}_n(\hat{\beta} - \beta) \sqrt{n} &amp;\approx -
+{}^t\! G_n W \bar{g}(\beta) \sqrt{n} \\
+(\hat{\beta} - \beta) \sqrt{n} &amp;\approx - ({}^t\! G_n W
+\bar{G}_n)^{-1} {}^t\! G_n W \bar{g}(\beta) \sqrt{n} \\
+\end{align}\]</span></p>
+<p>ここで、<span class="math inline">\(\bar{G}_n \xrightarrow{p}
+G\)</span>, <span class="math inline">\(G_n \xrightarrow{p} G\)</span>,
+<span class="math inline">\(\bar{g}(\beta) \sqrt{n} \xrightarrow{p}
+\mathcal{N}(0, S)\)</span>に注意すると、スルツキーの定理から、<span
+class="math inline">\(n \rightarrow
+\infty\)</span>のときの分散共分散行列が導出できます。</p>
+<p><span class="math display">\[
+V_\beta = ({}^t\!G W G)^{-1}({}^t\!G W S W G) ({}^t\!G W G)^{-1}
+\]</span></p>
+<p>推定するときは、<span class="math inline">\(S\)</span>は<span
 class="math inline">\(\hat{S}\)</span>を用い、<span
 class="math inline">\(G\)</span>は標本平均<span
 class="math inline">\(\bar{G}\)</span>を代わりに用います。</p>
@@ -673,7 +735,8 @@ class="math inline">\(\bar{G}\)</span>を代わりに用います。</p>
 \]</span></p>
 <p>線形モデルの推定においては、</p>
 <p><span class="math display">\[
-G = E\big[ {}^t\! Z X \big],\quad S = E\big[ Z {}^t\! Z e^2 \big]
+\bar{G} = E\big[ {}^t\! Z X \big],\quad \bar{S} = E\big[ Z {}^t\! Z e^2
+\big]
 \]</span></p>
 <p>を用いて計算します。Iterated GMMだと<span
 class="math inline">\(W=S^{-1}\)</span>になるので、<span
