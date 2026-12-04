@@ -13,7 +13,7 @@
 
 <title>操作変数法を学んで、計量経済学に踏み出そう</title>
 
-<script src="common_files/header-attrs-2.30/header-attrs.js"></script>
+<script src="common_files/header-attrs-2.31/header-attrs.js"></script>
 <script src="common_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="common_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
@@ -460,11 +460,11 @@ class="math inline">\(p^*\)</span>になるわけですが、<span
 class="math inline">\(p^*\)</span>を説明変数に用いると、<span
 class="math inline">\(p^*\)</span>の第3項に<span
 class="math inline">\(\xi_1\)</span>があるため、<span
-class="math inline">\(\mathrm{COV}(p^*, \xi_1) \neq
+class="math inline">\(\operatorname{COV}(p^*, \xi_1) \neq
 0\)</span>となり一般最小二乗法（OLS）の前提を満たしません。需要関数の価格の係数の推定量は</p>
 <p><span class="math display">\[
-E[\hat{\alpha_{11}}_{OLS}]=\alpha_{11}+\frac{\mathrm{COV}(p^*,
-\xi_1)}{\mathrm{VAR}(p^*)}
+E[\hat{\alpha_{11}}_{OLS}]=\alpha_{11}+\frac{\operatorname{COV}(p^*,
+\xi_1)}{\operatorname{VAR}(p^*)}
 \]</span></p>
 <p>とバイアスが入ります。</p>
 <p>この価格のように連立方程式の中で定まる変数のことを内生変数と呼びます。</p>

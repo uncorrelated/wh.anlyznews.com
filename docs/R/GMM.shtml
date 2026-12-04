@@ -545,11 +545,11 @@ href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>。</p>
 <p>これを使い係数の推定量を定義すると以下になります。</p>
 <p><span class="math display">\[
 \newcommand{\argmin}{\mathop{\rm arg~min}\limits}
-\hat{\beta}^{identity} = \argmin_{b} \ {}^t\! \bar{g}(y, X, Z, b)
-\bar{g}(y, X, Z, b)
+\hat{\beta}^\operatorname{identity} = \argmin_{b} \ {}^t\! \bar{g}(y, X,
+Z, b) \bar{g}(y, X, Z, b)
 \]</span></p>
 <p>この<span
-class="math inline">\(\hat{\beta}^{identity}\)</span>は一致推定量になるのでそんなには悪く無いのですが、効率的ではないことが分かっています。<span
+class="math inline">\(\hat{\beta}^\operatorname{identity}\)</span>は一致推定量になるのでそんなには悪く無いのですが、効率的ではないことが分かっています。<span
 class="math inline">\(l\)</span>あるモーメントの分散は異なり、不均一分散があるからです。</p>
 <p>GMMでは不均一分散を是正するために、<span
 class="math inline">\(l\)</span>行<span
@@ -562,7 +562,7 @@ Z, b)
 <p>この式は、GMM推定量の説明でよく見かけるもので、ここでおおよそ完成です。しかし、<span
 class="math inline">\(W\)</span>をどう求めれば良いのか課題が残ります。恒等行列<span
 class="math inline">\(I\)</span>を入れても推定できるのですが、それでは<span
-class="math inline">\(\hat{\beta}^{identity}\)</span>が得られてしまうので改善になりません。</p>
+class="math inline">\(\hat{\beta}^\operatorname{identity}\)</span>が得られてしまうので改善になりません。</p>
 <div id="tsls-gmm" class="section level3" number="1.2.1">
 <h3><span class="header-section-number">1.2.1</span> TSLS-GMM</h3>
 <p>均一分散が仮定できる線形モデルの場合は、<span
@@ -603,19 +603,19 @@ StepもしくはEfficient GMMと呼ばれる手法が一般的です。</p>
 class="math inline">\(W^0\)</span>に<span
 class="math inline">\(Z{}^t\!Z\)</span>を、非線形モデルでは恒等行列<span
 class="math inline">\(I\)</span>を用いて、推定を行いone step推定量<span
-class="math inline">\(\hat{\beta}^{one}\)</span>を得ます。次に、</p>
+class="math inline">\(\hat{\beta}^\operatorname{one}\)</span>を得ます。次に、</p>
 <p><span class="math display">\[
 \hat{S} = \frac{1}{n} \sum^n_{i=1} \bar{g}(y_i, X_i, Z_i,
-\hat{\beta}^{one})\ W^0 \ {}^t\!\bar{g}(y_i, X_i, Z_i,
-\hat{\beta}^{one})
+\hat{\beta}^\operatorname{one})\ W^0 \ {}^t\!\bar{g}(y_i, X_i, Z_i,
+\hat{\beta}^\operatorname{one})
 \]</span></p>
 <p>と<span class="math inline">\(\hat{S}\)</span>を得た後、<span
 class="math inline">\(W^0=\hat{S}^{-1}\)</span>として推定をしなおし、Efficient
 GMM推定量<span
-class="math inline">\(\hat{\beta}^{two}\)</span>を得ます。</p>
+class="math inline">\(\hat{\beta}^\operatorname{two}\)</span>を得ます。</p>
 <p><span class="math display">\[
-\hat{\beta}^{two} = \argmin_{b} \ {}^t\! \bar{g}(y, X, Z, b)
-\hat{S}^{-1} \bar{g}(y, X, Z, b)
+\hat{\beta}^\operatorname{two} = \argmin_{b} \ {}^t\! \bar{g}(y, X, Z,
+b) \hat{S}^{-1} \bar{g}(y, X, Z, b)
 \]</span></p>
 <p>この手順を<span
 class="math inline">\(\hat{S}\)</span>が収束したと見なせる値まで繰り返すこともでき、Iterated
@@ -648,7 +648,7 @@ class="math inline">\(0\)</span>になるため、J統計量も<span
 class="math inline">\(0\)</span>になりモデル定式化が不適切になることはありません。</p>
 <p>また、GMM推定量はこのJ統計量を用いて定義する事もできます。</p>
 <p><span class="math display">\[
-\hat{\beta}^{GMM} = \argmin_{b}\ J(b)
+\hat{\beta}^\operatorname{GMM} = \argmin_{b}\ J(b)
 \]</span></p>
 </div>
 <div id="分散共分散行列" class="section level2" number="1.4">
@@ -1100,9 +1100,10 @@ class="math inline">\(\bar{g}(b)\)</span>と書くのが通例ですが、後の
 href="#fnref3" class="footnote-back">↩︎</a></p></li>
 <li id="fn4"><p>外生変数のベクトル<span
 class="math inline">\(z_j\)</span>のモーメント条件の分散は、<span
-class="math inline">\(VAR[z_j \epsilon] = E[z_j^2]E[\epsilon^2] +
-COV(z_j^2, \epsilon^2)\)</span>になるため、<span
-class="math inline">\(COV(z_i^2, \epsilon^2) \ne
+class="math inline">\(\operatorname{VAR}[z_j \epsilon] =
+E[z_j^2]E[\epsilon^2] + \operatorname{COV}(z_j^2,
+\epsilon^2)\)</span>になるため、<span
+class="math inline">\(\operatorname{COV}(z_i^2, \epsilon^2) \ne
 0\)</span>のときは、<span
 class="math inline">\(Z{}^t\!Z\)</span>はモーメント条件の分散共分散行列に比例しないです。<a
 href="#fnref4" class="footnote-back">↩︎</a></p></li>

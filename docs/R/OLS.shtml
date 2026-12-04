@@ -488,7 +488,7 @@ class="math inline">\(j\)</span>はどの説明変数かを示す添字になり
 class="math inline">\(n\)</span>、係数は<span
 class="math inline">\(k\)</span>種類です。各観測値の誤差<span
 class="math inline">\(\epsilon_i\)</span>は同一で独立の分布に従います。<span
-class="math inline">\(\text{COV}(x_j,
+class="math inline">\(\operatorname{COV}(x_j,
 \epsilon)=0\)</span>が仮定されていることには注意してください。</p>
 <p>なお、小標本では誤差項は正規分布する方が望ましいですが、サンプルサイズがある程度あれば、ガウス＝マルコフ定理から平均と分散があれば正規分布でなくても大きな問題はありません。</p>
 <div id="ols推定量" class="section level2" number="1.1">
@@ -583,7 +583,7 @@ Iterated Expectations）から<span class="math inline">\(E[b] = E[E[b|X]]
 <p><span
 class="math inline">\(b\)</span>は推定量なので誤差があり、その分散は係数の推定量のt検定や信頼区間の計算に用いられます。多変量なので分散共分散行列を導出します。</p>
 <p><span class="math display">\[
-\text{VAR}[ b \mid X ] = E[(b - \beta){}^t\!(b - \beta) \mid X]
+\operatorname{VAR}[ b \mid X ] = E[(b - \beta){}^t\!(b - \beta) \mid X]
 \]</span></p>
 <p><span class="math display">\[
 = E[({}^t\!XX)^{-1}{{}^t\!X} \epsilon {{}^t\!\epsilon} X ({}^t\!XX)^{-1}
@@ -650,7 +650,7 @@ D{}^t\!D\)</span>は非負なので、OLSではない線形不偏推定量の分
 <div id="自由度と分散の不偏推定量" class="section level2" number="1.3">
 <h2><span class="header-section-number">1.3</span>
 自由度と分散の不偏推定量</h2>
-<p><span class="math inline">\(\text{VAR}[ b \mid X
+<p><span class="math inline">\(\operatorname{VAR}[ b \mid X
 ]\)</span>の計算に<span
 class="math inline">\(\sigma^2\)</span>が必要なので、<span
 class="math inline">\(\sigma^2\)</span>の不偏推定量<span
@@ -965,7 +965,7 @@ class="math inline">\(\hat{y}\)</span>の差、<span
 class="math inline">\(\{ \tilde{x}\beta + \epsilon \} - \{ \tilde{x} b
 \}\)</span>を考えます。差の期待値は<span
 class="math inline">\(0\)</span>です。<span
-class="math inline">\(\text{COV}(\tilde{y},\hat{y})=0\)</span>なので、差の分散は<span
+class="math inline">\(\operatorname{COV}(\tilde{y},\hat{y})=0\)</span>なので、差の分散は<span
 class="math inline">\(\tilde{y}\)</span>の分散と<span
 class="math inline">\(\hat{y}\)</span>の分散の和になります。<span
 class="math inline">\(\tilde{y}\)</span>の分散は<span

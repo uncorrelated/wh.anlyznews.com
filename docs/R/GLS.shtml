@@ -13,7 +13,7 @@
 
 <title>一般化最小二乗法（GLS）のやさしい応用例</title>
 
-<script src="common_files/header-attrs-2.30/header-attrs.js"></script>
+<script src="common_files/header-attrs-2.31/header-attrs.js"></script>
 <script src="common_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="common_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
@@ -685,9 +685,9 @@ class="math inline">\(X_{1}\)</span>は同じ変数が入っていてもよい�
 class="math inline">\(\beta_1\)</span>と<span
 class="math inline">\(\beta_2\)</span>も同じ値の部分があると仮定することもできます。</p>
 <p>二つの式はそれぞれはOLSの仮定を満たしているので、一つ一つ推定しても良い気がしますが、<span
-class="math inline">\(\mbox{COV}(\rho_1, \rho_2) \neq
+class="math inline">\(\operatorname{COV}(\rho_1, \rho_2) \neq
 0\)</span>の場合は推定量を改善する余地があります。</p>
-<p>最初は<span class="math inline">\(\mbox{COV}(\rho_1,
+<p>最初は<span class="math inline">\(\operatorname{COV}(\rho_1,
 \rho_2)\)</span>の情報が無いので、以下をOLSで推定します。</p>
 <p><span class="math display">\[
 \begin{pmatrix}
@@ -715,8 +715,10 @@ class="math inline">\(\beta_2\)</span>に共通の値はないと仮定してい
 class="math inline">\(\Sigma\)</span>がつくれます。</p>
 <p><span class="math display">\[
 \Sigma = \begin{pmatrix}
-    \mbox{COV}(\rho_1, \rho_1) &amp; \mbox{COV}(\rho_1, \rho_2) \\
-    \mbox{COV}(\rho_1, \rho_2) &amp; \mbox{COV}(\rho_2, \rho_2)
+    \operatorname{COV}(\rho_1, \rho_1) &amp; \operatorname{COV}(\rho_1,
+\rho_2) \\
+    \operatorname{COV}(\rho_1, \rho_2) &amp; \operatorname{COV}(\rho_2,
+\rho_2)
 \end{pmatrix}
 \]</span></p>
 <p><span class="math inline">\(\rho_1\)</span>と<span
