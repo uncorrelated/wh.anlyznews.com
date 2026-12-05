@@ -629,7 +629,7 @@ class="math inline">\(W(b)\)</span>と見做して、係数と同時に推定す
 <div id="newey-west一致推定量" class="section level3" number="1.2.4">
 <h3><span class="header-section-number">1.2.4</span>
 Newey-West一致推定量</h3>
-<p>自己回帰項がある時系列データ向けのウェイト行列の作り方です。</p>
+<p>誤差項に自己相関と不均一分散がある時系列データ向けのウェイト行列の作り方です。</p>
 </div>
 </div>
 <div id="過剰識別検定j検定" class="section level2" number="1.3">
@@ -911,9 +911,14 @@ number="2.3.1">
 <p>線形モデルは<code>sem::tsls</code>のように推定できます。</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="fu">library</span>(momentfit)</span></code></pre></div>
 <pre><code>要求されたパッケージ sandwich をロード中です</code></pre>
-<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" tabindex="-1"></a>model_lm <span class="ot">&lt;-</span> <span class="fu">momentModel</span>(y <span class="sc">~</span> x <span class="sc">+</span> z, <span class="sc">~</span> z <span class="sc">+</span> d1 <span class="sc">+</span> d2, <span class="at">data =</span> df01)</span>
-<span id="cb27-2"><a href="#cb27-2" tabindex="-1"></a>r_model_lm <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_lm, <span class="at">init =</span> <span class="st">&quot;tsls&quot;</span>)</span>
-<span id="cb27-3"><a href="#cb27-3" tabindex="-1"></a><span class="fu">summary</span>(r_model_lm)</span></code></pre></div>
+<pre><code>
+次のパッケージを付け加えます: &#39;momentfit&#39;</code></pre>
+<pre><code>以下のオブジェクトは &#39;package:sem&#39; からマスクされています:
+
+    tsls</code></pre>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a>model_lm <span class="ot">&lt;-</span> <span class="fu">momentModel</span>(y <span class="sc">~</span> x <span class="sc">+</span> z, <span class="sc">~</span> z <span class="sc">+</span> d1 <span class="sc">+</span> d2, <span class="at">data =</span> df01)</span>
+<span id="cb29-2"><a href="#cb29-2" tabindex="-1"></a>r_model_lm <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_lm, <span class="at">init =</span> <span class="st">&quot;tsls&quot;</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" tabindex="-1"></a><span class="fu">summary</span>(r_model_lm)</span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: linear
@@ -940,7 +945,7 @@ Test E(g)=0:       0.22266   1  0.63702
 
 Instrument strength based on the F-Statistics of the first stage OLS
 x : F( 2 ,  96 ) =  55.76589  (P-Vavue =  1.110223e-16 )</code></pre>
-<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" tabindex="-1"></a><span class="fu">vcov</span>(r_model_lm)</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="fu">vcov</span>(r_model_lm)</span></code></pre></div>
 <pre><code>             (Intercept)           x            z
 (Intercept)  0.059537083 -0.03871773  0.008202819
 x           -0.038717727  0.03490428 -0.015916071
@@ -961,19 +966,19 @@ number="2.3.2">
 <h3><span class="header-section-number">2.3.2</span>
 非線形モデルとしてTwo-Step GMMを推定</h3>
 <p>モデル式に<code>exp</code>などが含まれる場合、<code>momentModel</code>は自動で非線形モデル用の<code>nonlinearModel</code>オブジェクトにしてくれるのですが、今回は強引に非線形モデルとして推定するので、行ごとのモーメントを計算する関数を用意して<code>functionModel</code>オブジェクトをつくります。</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a>moment_function <span class="ot">&lt;-</span> <span class="cf">function</span>(b, M) {</span>
-<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a>    y <span class="ot">&lt;-</span> M[, <span class="dv">1</span>]</span>
-<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a>    X <span class="ot">&lt;-</span> M[, <span class="dv">2</span><span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">ncol</span>(X))]</span>
-<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a>    Z <span class="ot">&lt;-</span> M[, (<span class="dv">2</span><span class="sc">+</span><span class="fu">ncol</span>(X))<span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">ncol</span>(X)<span class="sc">+</span><span class="fu">ncol</span>(Z))]</span>
-<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a>    e <span class="ot">&lt;-</span> <span class="fu">drop</span>(y <span class="sc">-</span> X <span class="sc">%*%</span> b)</span>
-<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a>    Z <span class="sc">*</span> e <span class="co"># Zの各列にeを乗じる</span></span>
-<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a>}</span>
-<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a>model_nl <span class="ot">&lt;-</span> <span class="fu">momentModel</span>(</span>
-<span id="cb31-9"><a href="#cb31-9" tabindex="-1"></a>    <span class="at">g =</span> moment_function,</span>
-<span id="cb31-10"><a href="#cb31-10" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">cbind</span>(y, X, Z),</span>
-<span id="cb31-11"><a href="#cb31-11" tabindex="-1"></a>    <span class="at">theta0 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb31-12"><a href="#cb31-12" tabindex="-1"></a>r_model_nl <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_nl)</span>
-<span id="cb31-13"><a href="#cb31-13" tabindex="-1"></a><span class="fu">summary</span>(r_model_nl)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a>moment_function <span class="ot">&lt;-</span> <span class="cf">function</span>(b, M) {</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a>    y <span class="ot">&lt;-</span> M[, <span class="dv">1</span>]</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a>    X <span class="ot">&lt;-</span> M[, <span class="dv">2</span><span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">ncol</span>(X))]</span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a>    Z <span class="ot">&lt;-</span> M[, (<span class="dv">2</span><span class="sc">+</span><span class="fu">ncol</span>(X))<span class="sc">:</span>(<span class="dv">1</span><span class="sc">+</span><span class="fu">ncol</span>(X)<span class="sc">+</span><span class="fu">ncol</span>(Z))]</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a>    e <span class="ot">&lt;-</span> <span class="fu">drop</span>(y <span class="sc">-</span> X <span class="sc">%*%</span> b)</span>
+<span id="cb33-6"><a href="#cb33-6" tabindex="-1"></a>    Z <span class="sc">*</span> e <span class="co"># Zの各列にeを乗じる</span></span>
+<span id="cb33-7"><a href="#cb33-7" tabindex="-1"></a>}</span>
+<span id="cb33-8"><a href="#cb33-8" tabindex="-1"></a>model_nl <span class="ot">&lt;-</span> <span class="fu">momentModel</span>(</span>
+<span id="cb33-9"><a href="#cb33-9" tabindex="-1"></a>    <span class="at">g =</span> moment_function,</span>
+<span id="cb33-10"><a href="#cb33-10" tabindex="-1"></a>    <span class="at">x =</span> <span class="fu">cbind</span>(y, X, Z),</span>
+<span id="cb33-11"><a href="#cb33-11" tabindex="-1"></a>    <span class="at">theta0 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb33-12"><a href="#cb33-12" tabindex="-1"></a>r_model_nl <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_nl)</span>
+<span id="cb33-13"><a href="#cb33-13" tabindex="-1"></a><span class="fu">summary</span>(r_model_nl)</span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: function
@@ -997,7 +1002,7 @@ Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&
  J-Test 
                 Statistics  df   pvalue
 Test E(g)=0:        0.1943   1  0.65936</code></pre>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="fu">vcov</span>(r_model_nl)</span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a><span class="fu">vcov</span>(r_model_nl)</span></code></pre></div>
 <pre><code>            theta1      theta2      theta3
 theta1  0.05199935 -0.03823610  0.01282015
 theta2 -0.03823610  0.03866966 -0.01931076
@@ -1027,9 +1032,9 @@ class="math inline">\(R\theta =
 q\)</span>という形式の制約をつけることができます。</p>
 <p><span class="math inline">\(x =
 0\)</span>と言う制約を置いた線形モデルを推定してみましょう。</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" tabindex="-1"></a>R1 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="dv">1</span>, <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb35-2"><a href="#cb35-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>)</span>
-<span id="cb35-3"><a href="#cb35-3" tabindex="-1"></a>(model_R1 <span class="ot">&lt;-</span> <span class="fu">restModel</span>(model_lm, R1, q1)) <span class="co"># restModel(model_lm, &quot;z=1&quot;) でも同じ</span></span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a>R1 <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="dv">1</span>, <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" tabindex="-1"></a>(model_R1 <span class="ot">&lt;-</span> <span class="fu">restModel</span>(model_lm, R1, q1)) <span class="co"># restModel(model_lm, &quot;z=1&quot;) でも同じ</span></span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: rlinear
@@ -1042,7 +1047,7 @@ Constraints:
      x = 1 
 Restricted regression:
     (y-x) = (Intercept)+z </code></pre>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" tabindex="-1"></a>(r_R1 <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_R1, <span class="at">init =</span> <span class="st">&quot;tsls&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>(r_R1 <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_R1, <span class="at">init =</span> <span class="st">&quot;tsls&quot;</span>))</span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: rlinear
@@ -1062,7 +1067,7 @@ coefficients:
    2.232674    -2.514925  </code></pre>
 <p><span class="math inline">\(x = 1 -
 z\)</span>と言う制約を置いた非線形モデルを推定してみましょう。</p>
-<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" tabindex="-1"></a>(model_R2 <span class="ot">&lt;-</span> <span class="fu">restModel</span>(model_nl, <span class="st">&quot;theta2~1-theta3&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>(model_R2 <span class="ot">&lt;-</span> <span class="fu">restModel</span>(model_nl, <span class="st">&quot;theta2~1-theta3&quot;</span>))</span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: rfunction
@@ -1073,7 +1078,7 @@ Number of Endogenous Variables: 0
 Sample size:  100 
 Constraints:
     theta2 ~ 1 - theta3</code></pre>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" tabindex="-1"></a>(r_R2 <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_R2))</span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a>(r_R2 <span class="ot">&lt;-</span> <span class="fu">gmmFit</span>(model_R2))</span></code></pre></div>
 <pre><code>Model based on moment conditions
 *********************************
 Moment type: rfunction
@@ -1097,7 +1102,7 @@ coefficients:
 <div id="統計的仮説検定" class="section level3" number="2.3.5">
 <h3><span class="header-section-number">2.3.5</span> 統計的仮説検定</h3>
 <p>統計的仮説検定は以下のようにします。</p>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" tabindex="-1"></a><span class="fu">hypothesisTest</span>(r_model_lm, r_R1) <span class="co"># 制約付きモデルと比較（Wald-test）</span></span></code></pre></div>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="fu">hypothesisTest</span>(r_model_lm, r_R1) <span class="co"># 制約付きモデルと比較（Wald-test）</span></span></code></pre></div>
 <pre><code>Wald Test 
 ***********
 The Null Hypothesis:
@@ -1105,7 +1110,7 @@ The Null Hypothesis:
 Distribution: Chi-square with 1 degrees of freedom
   Statistics       Pvalue
 1   25.71064 3.966336e-07</code></pre>
-<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" tabindex="-1"></a><span class="fu">hypothesisTest</span>(r_model_lm, <span class="at">R =</span> <span class="st">&quot;z=0&quot;</span>) <span class="co"># 制約付きモデルの推定なしでも実行できる</span></span></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="fu">hypothesisTest</span>(r_model_lm, <span class="at">R =</span> <span class="st">&quot;z=0&quot;</span>) <span class="co"># 制約付きモデルの推定なしでも実行できる</span></span></code></pre></div>
 <pre><code>Wald Test 
 ***********
 The Null Hypothesis:
@@ -1121,20 +1126,20 @@ class="section level3" number="2.3.6">
 <h3><span class="header-section-number">2.3.6</span>
 ウェイトを指定した推定（線形モデルのTwo-Step GMM）</h3>
 <p><code>momentfit</code>を使う上でウェイトを強く意識する必要はないと思いますが、ウェイトを指定した推定もできます。</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" tabindex="-1"></a><span class="co"># Identity</span></span>
-<span id="cb47-2"><a href="#cb47-2" tabindex="-1"></a>(r_step1 <span class="ot">&lt;-</span> <span class="fu">solveGmm</span>(model_lm, <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">diag</span>(<span class="dv">4</span>)), <span class="at">theta0 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)))<span class="sc">$</span>theta</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="co"># Identity</span></span>
+<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a>(r_step1 <span class="ot">&lt;-</span> <span class="fu">solveGmm</span>(model_lm, <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">diag</span>(<span class="dv">4</span>)), <span class="at">theta0 =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)))<span class="sc">$</span>theta</span></code></pre></div>
 <pre><code>(Intercept)           x           z 
    1.152720    1.978390   -2.973282 </code></pre>
-<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" tabindex="-1"></a><span class="co"># Two-Step</span></span>
-<span id="cb49-2"><a href="#cb49-2" tabindex="-1"></a><span class="co"># gmmFit(model_lm, w = solve(estimate_S(r_step1$theta))) と推定もできる</span></span>
-<span id="cb49-3"><a href="#cb49-3" tabindex="-1"></a>(r_step2 <span class="ot">&lt;-</span> <span class="fu">with</span>(r_step1, <span class="fu">solveGmm</span>(model_lm,</span>
-<span id="cb49-4"><a href="#cb49-4" tabindex="-1"></a>    <span class="co"># \hat{S}を得る関数は提供されていないようなので、上で書いた estimate_S を流用</span></span>
-<span id="cb49-5"><a href="#cb49-5" tabindex="-1"></a>    <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">solve</span>(<span class="fu">estimate_S</span>(theta))),</span>
-<span id="cb49-6"><a href="#cb49-6" tabindex="-1"></a>    <span class="at">theta0 =</span> theta)))<span class="sc">$</span>theta</span></code></pre></div>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a><span class="co"># Two-Step</span></span>
+<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a><span class="co"># gmmFit(model_lm, w = solve(estimate_S(r_step1$theta))) と推定もできる</span></span>
+<span id="cb51-3"><a href="#cb51-3" tabindex="-1"></a>(r_step2 <span class="ot">&lt;-</span> <span class="fu">with</span>(r_step1, <span class="fu">solveGmm</span>(model_lm,</span>
+<span id="cb51-4"><a href="#cb51-4" tabindex="-1"></a>    <span class="co"># \hat{S}を得る関数は提供されていないようなので、上で書いた estimate_S を流用</span></span>
+<span id="cb51-5"><a href="#cb51-5" tabindex="-1"></a>    <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">solve</span>(<span class="fu">estimate_S</span>(theta))),</span>
+<span id="cb51-6"><a href="#cb51-6" tabindex="-1"></a>    <span class="at">theta0 =</span> theta)))<span class="sc">$</span>theta</span></code></pre></div>
 <pre><code>(Intercept)           x           z 
    1.152501    1.963083   -2.951443 </code></pre>
-<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" tabindex="-1"></a><span class="co"># TSLS GMM</span></span>
-<span id="cb51-2"><a href="#cb51-2" tabindex="-1"></a>(r_tsls <span class="ot">&lt;-</span> <span class="fu">solveGmm</span>(model_lm, <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">solve</span>(<span class="fu">t</span>(Z) <span class="sc">%*%</span> Z))))<span class="sc">$</span>theta</span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" tabindex="-1"></a><span class="co"># TSLS GMM</span></span>
+<span id="cb53-2"><a href="#cb53-2" tabindex="-1"></a>(r_tsls <span class="ot">&lt;-</span> <span class="fu">solveGmm</span>(model_lm, <span class="fu">evalWeights</span>(model_lm, <span class="at">w =</span> <span class="fu">solve</span>(<span class="fu">t</span>(Z) <span class="sc">%*%</span> Z))))<span class="sc">$</span>theta</span></code></pre></div>
 <pre><code>(Intercept)           x           z 
    1.181857    1.947318   -2.946895 </code></pre>
 <p>モデルのパラメーターを変える<code>update</code>、<code>evalWeights</code>でつくったウェイト・オブジェクトの計算と行列への変換ができる<code>quadra</code>、モーメントのグラディエントを計算する<code>evalDMoment</code>、パラメーターとウェイトを与えると目的関数の値を出す<code>evalGmmObj</code>などもあります。</p>
