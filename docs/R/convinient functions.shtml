@@ -396,6 +396,10 @@ class="toc-section-number">4.2</span> 三角行列と連立方程式</a></li>
 id="toc-guiのファイルダイアログを使う"><span
 class="toc-section-number">5</span>
 GUIのファイル・ダイアログを使う</a></li>
+<li><a href="#引数の文字列が所定の範囲かチェック"
+id="toc-引数の文字列が所定の範囲かチェック"><span
+class="toc-section-number">6</span>
+引数の文字列が所定の範囲かチェック</a></li>
 </ul>
 </div>
 
@@ -542,6 +546,20 @@ GUIのファイル・ダイアログを使う</h1>
 <p>使いどころは乏しい気もしますが、<code>file.choose()</code>でできます。</p>
 <div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="fu">file.edit</span>(<span class="fu">file.choose</span>())</span></code></pre></div>
 <p>とすれば、ファイルを指定してエディターで編集できます。</p>
+</div>
+<div id="引数の文字列が所定の範囲かチェック" class="section level1"
+number="6">
+<h1><span class="header-section-number">6</span>
+引数の文字列が所定の範囲かチェック</h1>
+<p>Rの関数の引数に、計算方法を指定する文字列を入れることが多々あります。
+そのとき厳密には、関数は指定文字列が想定の範囲内かチェックする必要があります。
+それを簡単に行えるビルトイン関数が<code>match.arg</code>です。</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a>fn <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>)) <span class="fu">match.arg</span>(x)</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a><span class="fu">fn</span>(<span class="st">&quot;a&quot;</span>) <span class="co"># 問題なく動く</span></span></code></pre></div>
+<pre><code>[1] &quot;a&quot;</code></pre>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" tabindex="-1"></a><span class="fu">fn</span>(<span class="st">&quot;c&quot;</span>)</span></code></pre></div>
+<pre><code>Error in match.arg(x): &#39;arg&#39; は &quot;a&quot;, &quot;b&quot; の一つでなければなりません：</code></pre>
+<p>’a’か’b’しかとれない関数に’c’を入れたところ、期待通りエラーになりました。</p>
 </div>
 
 </div>
