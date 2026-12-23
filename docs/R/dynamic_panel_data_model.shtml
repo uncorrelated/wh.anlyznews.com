@@ -67,8 +67,9 @@
   }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -365,53 +366,67 @@ src="https://pagead2.googlesyndication.com/pagead/show_ads.js">
 
 <div id="TOC">
 <ul>
-<li><a href="#状態依存モデル" id="toc-状態依存モデル"><span
-class="toc-section-number">1</span> 状態依存モデル</a>
+<li><a
+href="#%E7%8A%B6%E6%85%8B%E4%BE%9D%E5%AD%98%E3%83%A2%E3%83%87%E3%83%AB"
+id="toc-状態依存モデル"><span class="toc-section-number">1</span>
+状態依存モデル</a>
 <ul>
-<li><a href="#自己回帰項を想定しない推定方法とバイアス"
+<li><a
+href="#%E8%87%AA%E5%B7%B1%E5%9B%9E%E5%B8%B0%E9%A0%85%E3%82%92%E6%83%B3%E5%AE%9A%E3%81%97%E3%81%AA%E3%81%84%E6%8E%A8%E5%AE%9A%E6%96%B9%E6%B3%95%E3%81%A8%E3%83%90%E3%82%A4%E3%82%A2%E3%82%B9"
 id="toc-自己回帰項を想定しない推定方法とバイアス"><span
 class="toc-section-number">1.1</span>
 自己回帰項を想定しない推定方法とバイアス</a>
 <ul>
-<li><a href="#fdモデル" id="toc-fdモデル"><span
+<li><a href="#fd%E3%83%A2%E3%83%87%E3%83%AB" id="toc-fdモデル"><span
 class="toc-section-number">1.1.1</span> FDモデル</a></li>
-<li><a href="#lsdvモデル" id="toc-lsdvモデル"><span
+<li><a href="#lsdv%E3%83%A2%E3%83%87%E3%83%AB" id="toc-lsdvモデル"><span
 class="toc-section-number">1.1.2</span> LSDVモデル</a></li>
 </ul></li>
-<li><a href="#操作変数法" id="toc-操作変数法"><span
-class="toc-section-number">1.2</span> 操作変数法</a>
+<li><a href="#%E6%93%8D%E4%BD%9C%E5%A4%89%E6%95%B0%E6%B3%95"
+id="toc-操作変数法"><span class="toc-section-number">1.2</span>
+操作変数法</a>
 <ul>
-<li><a href="#自己回帰項の係数が1に近いときの弱相関"
+<li><a
+href="#%E8%87%AA%E5%B7%B1%E5%9B%9E%E5%B8%B0%E9%A0%85%E3%81%AE%E4%BF%82%E6%95%B0%E3%81%8C1%E3%81%AB%E8%BF%91%E3%81%84%E3%81%A8%E3%81%8D%E3%81%AE%E5%BC%B1%E7%9B%B8%E9%96%A2"
 id="toc-自己回帰項の係数が1に近いときの弱相関"><span
 class="toc-section-number">1.2.1</span>
 自己回帰項の係数が1に近いときの弱相関</a></li>
 </ul></li>
-<li><a href="#一般化モーメント法gmm"
+<li><a
+href="#%E4%B8%80%E8%88%AC%E5%8C%96%E3%83%A2%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%88%E6%B3%95gmm"
 id="toc-一般化モーメント法gmm"><span
 class="toc-section-number">1.3</span> 一般化モーメント法（GMM）</a>
 <ul>
-<li><a href="#差分モーメントdifference-gmm"
+<li><a
+href="#%E5%B7%AE%E5%88%86%E3%83%A2%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%88difference-gmm"
 id="toc-差分モーメントdifference-gmm"><span
 class="toc-section-number">1.3.1</span> 差分モーメント（Difference
 GMM）</a></li>
-<li><a href="#水準モーメントlevel-gmm"
+<li><a
+href="#%E6%B0%B4%E6%BA%96%E3%83%A2%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%88level-gmm"
 id="toc-水準モーメントlevel-gmm"><span
 class="toc-section-number">1.3.2</span> 水準モーメント（Level
 GMM）</a></li>
-<li><a href="#前方直交偏差変換forward-orthogonal-deviations"
+<li><a
+href="#%E5%89%8D%E6%96%B9%E7%9B%B4%E4%BA%A4%E5%81%8F%E5%B7%AE%E5%A4%89%E6%8F%9Bforward-orthogonal-deviations"
 id="toc-前方直交偏差変換forward-orthogonal-deviations"><span
 class="toc-section-number">1.3.3</span> 前方直交偏差変換（Forward
 Orthogonal Deviations）</a></li>
-<li><a href="#システムgmm" id="toc-システムgmm"><span
-class="toc-section-number">1.3.4</span> システムGMM</a></li>
-<li><a href="#折りたたみ推定量collapse"
+<li><a href="#%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0gmm"
+id="toc-システムgmm"><span class="toc-section-number">1.3.4</span>
+システムGMM</a></li>
+<li><a
+href="#%E6%8A%98%E3%82%8A%E3%81%9F%E3%81%9F%E3%81%BF%E6%8E%A8%E5%AE%9A%E9%87%8Fcollapse"
 id="toc-折りたたみ推定量collapse"><span
 class="toc-section-number">1.3.5</span>
 折りたたみ推定量（Collapse）</a></li>
-<li><a href="#gmm推定量の注意事項" id="toc-gmm推定量の注意事項"><span
+<li><a
+href="#gmm%E6%8E%A8%E5%AE%9A%E9%87%8F%E3%81%AE%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85"
+id="toc-gmm推定量の注意事項"><span
 class="toc-section-number">1.3.6</span> GMM推定量の注意事項</a></li>
 </ul></li>
-<li><a href="#nickellバイアス補正推定量"
+<li><a
+href="#nickell%E3%83%90%E3%82%A4%E3%82%A2%E3%82%B9%E8%A3%9C%E6%AD%A3%E6%8E%A8%E5%AE%9A%E9%87%8F"
 id="toc-nickellバイアス補正推定量"><span
 class="toc-section-number">1.4</span> Nickellバイアス補正推定量</a>
 <ul>
@@ -422,16 +437,19 @@ id="toc-breitung-kripfganz-and-hayakawa-2022"><span
 class="toc-section-number">1.4.2</span> Breitung, Kripfganz and Hayakawa
 (2022)</a></li>
 </ul></li>
-<li><a href="#推定" id="toc-推定"><span
+<li><a href="#%E6%8E%A8%E5%AE%9A" id="toc-推定"><span
 class="toc-section-number">1.5</span> 推定</a>
 <ul>
-<li><a href="#データ生成プロセス" id="toc-データ生成プロセス"><span
+<li><a
+href="#%E3%83%87%E3%83%BC%E3%82%BF%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9"
+id="toc-データ生成プロセス"><span
 class="toc-section-number">1.5.1</span> データ生成プロセス</a></li>
-<li><a href="#差分gmmarellano-and-bond-1991"
+<li><a href="#%E5%B7%AE%E5%88%86gmmarellano-and-bond-1991"
 id="toc-差分gmmarellano-and-bond-1991"><span
 class="toc-section-number">1.5.2</span> 差分GMM（Arellano and Bond
 (1991)）</a></li>
-<li><a href="#システムgmmblundell-and-bond-1998"
+<li><a
+href="#%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0gmmblundell-and-bond-1998"
 id="toc-システムgmmblundell-and-bond-1998"><span
 class="toc-section-number">1.5.3</span> システムGMM（Blundell and Bond
 (1998)）</a></li>
@@ -443,20 +461,29 @@ class="toc-section-number">1.5.5</span> Breitung, Kripfganz and Hayakawa
 (2022)</a></li>
 </ul></li>
 </ul></li>
-<li><a href="#系列相関モデル" id="toc-系列相関モデル"><span
-class="toc-section-number">2</span> 系列相関モデル</a>
+<li><a
+href="#%E7%B3%BB%E5%88%97%E7%9B%B8%E9%96%A2%E3%83%A2%E3%83%87%E3%83%AB"
+id="toc-系列相関モデル"><span class="toc-section-number">2</span>
+系列相関モデル</a>
 <ul>
-<li><a href="#推定-1" id="toc-推定-1"><span
+<li><a href="#%E6%8E%A8%E5%AE%9A-1" id="toc-推定-1"><span
 class="toc-section-number">2.1</span> 推定</a>
 <ul>
-<li><a href="#データ生成プロセス-1" id="toc-データ生成プロセス-1"><span
+<li><a
+href="#%E3%83%87%E3%83%BC%E3%82%BF%E7%94%9F%E6%88%90%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9-1"
+id="toc-データ生成プロセス-1"><span
 class="toc-section-number">2.1.1</span> データ生成プロセス</a></li>
-<li><a href="#baltagi-and-li-1997のρによるprais-winsten変換"
+<li><a
+href="#baltagi-and-li-1997%E3%81%AE%CF%81%E3%81%AB%E3%82%88%E3%82%8Bprais-winsten%E5%A4%89%E6%8F%9B"
 id="toc-baltagi-and-li-1997のρによるprais-winsten変換"><span
 class="toc-section-number">2.1.2</span> Baltagi and Li
 (1997)のρ̂によるPrais-Winsten変換</a></li>
 </ul></li>
 </ul></li>
+<li><a
+href="#%E3%83%91%E3%83%8D%E3%83%AB%E5%8D%98%E4%BD%8D%E6%A0%B9%E6%A4%9C%E5%AE%9A"
+id="toc-パネル単位根検定"><span class="toc-section-number">3</span>
+パネル単位根検定</a></li>
 </ul>
 </div>
 
@@ -767,7 +794,8 @@ class="math inline">\(\beta\)</span>をひとつの行列にまとめます。</
 \end{pmatrix} \tilde{y}
 \]</span></p>
 <p>両辺の左から<span class="math inline">\({}^t\!\begin{pmatrix}
-\tilde{y}_{-1} &amp; \tilde{X} \end{pmatrix}\begin{pmatrix}
+\tilde{y}_{-1} &amp; \tilde{X}
+\end{pmatrix}\begin{pmatrix}
 \tilde{y}_{-1} &amp; \tilde{X}
 \end{pmatrix}\)</span>を乗じて展開します。</p>
 <p><span class="math display">\[\begin{align}
@@ -2290,9 +2318,9 @@ Random Seed: 123
 <span id="cb17-6"><a href="#cb17-6" tabindex="-1"></a>    <span class="fu">sprintf</span>(<span class="st">&quot;Estimated error variance sig^2 : %.6f (True sd^2 = 9.000000)</span><span class="sc">\n</span><span class="st">&quot;</span>, fit_ind<span class="sc">$</span>sigma2_NT), <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
 <pre><code>--- Diagnostics ---
 Gauss-Newton iterations        : 5
-Max |m_NT(theta_bc)|           : 1.198e-15
+Max |m_NT(theta_bc)|           : 1.218e-16
 Profile gradient (&lt; 0 required): -6.949259
-Max diff vs Eq.(4)-(5)         : 8.882e-16
+Max diff vs Eq.(4)-(5)         : 4.441e-16
 Estimated error variance sig^2 : 8.927679 (True sd^2 = 9.000000)</code></pre>
 </div>
 </div>
@@ -2533,6 +2561,23 @@ z       1.216949e+00  3.673644e+00</code></pre>
 <p>Bootstrap-t信頼区間の方が性質が良いとされています。</p>
 </div>
 </div>
+</div>
+<div id="パネル単位根検定" class="section level1" number="3">
+<h1><span class="header-section-number">3</span> パネル単位根検定</h1>
+<p>パネルデータ分析でも、単位根の問題が生じます。従属変数によっては検定を行い、頑強性をテストすることがあります。</p>
+<p>Levin-Lin-Chu検定とIm-Pesaran-Shin検定が定番です。
+Levin-Lin-Chu検定は、自己回帰項の係数がすべての個体で同一であることを仮定し、Im-Pesaran-Shin検定は個体ごとに係数が異なることを仮定します。
+どちらも<code>plm::purtest</code>でかけることができます。</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" tabindex="-1"></a>(r_llc <span class="ot">&lt;-</span> <span class="fu">purtest</span>(y <span class="sc">~</span> <span class="dv">1</span>, df01, <span class="at">index =</span> <span class="fu">c</span>(<span class="st">&quot;i&quot;</span>, <span class="st">&quot;t&quot;</span>), </span>
+<span id="cb28-2"><a href="#cb28-2" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">&quot;levinlin&quot;</span>, <span class="at">lags =</span> <span class="st">&quot;AIC&quot;</span>, <span class="at">pmax =</span> <span class="dv">3</span>))</span></code></pre></div>
+<pre><code>Warning in selectT(l, theTs): the time series is short</code></pre>
+<pre><code>
+    Levin-Lin-Chu Unit-Root Test (ex. var.: Individual Intercepts)
+
+data:  y ~ 1
+z = 1.0216, p-value = 0.8465
+alternative hypothesis: stationarity</code></pre>
+<p>警告が出ていますが、時間方向に25期ぐらいを想定している検定のようで、経済データでは使いどころが難しいかも知れません。あまり期間が長いと、こんどは固定効果一定の仮定が怪しくなるので。</p>
 </div>
 <div class="footnotes footnotes-end-of-document">
 <hr />
