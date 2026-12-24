@@ -1218,7 +1218,7 @@ c_2)\)</span>はドリフト項とも呼ばれます。<span
 class="math inline">\({}^t\!(\tau_1,
 \tau_2)t\)</span>はトレンド項で、時間経過で変化します。この2つは、入る場合も入らない場合もあります。</p>
 <p>誤差項の共分散を考慮する表記もあるのですが、ここでは使用するパッケージにあわせて<span
-class="math inline">\(Cov(\epsilon_{1,t},
+class="math inline">\(\operatorname{COV}(\epsilon_{1,t},
 \epsilon_{2,t})=0\)</span>を仮定します。また、誤差項のラグは入りません。</p>
 <p>行列を展開すると、<span class="math inline">\(y_{1,t}\)</span>が<span
 class="math inline">\(y_{2,t - \ell}\)</span>に影響され、<span
