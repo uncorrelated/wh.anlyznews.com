@@ -722,7 +722,7 @@ class="math inline">\(A\)</span>の固有値の絶対値がすべて<span
 class="math inline">\(1\)</span>未満になります。初期値<span
 class="math inline">\(\mathbf{y}_0\)</span>、切片項<span
 class="math inline">\(\mathbf{c}\)</span>、撹乱項<span
-class="math inline">\(\mathbf{\varepsilon}_t\)</span>の影響が有限の値に収束しることを順番に確認しましょう。</p>
+class="math inline">\(\mathbf{\varepsilon}_t\)</span>の影響が有限の値に収束することを順番に確認しましょう。</p>
 <div id="初期値mathbfy_0の影響の収束" class="section level2"
 number="3.1">
 <h2><span class="header-section-number">3.1</span> 初期値<span
